@@ -1,0 +1,51 @@
+services:
+  generator:
+    build: .
+    command: python data_generator.py
+    environment:
+      STREAM_BIND_HOST: 0.0.0.0
+      STREAM_PORT: 9999
+    volumes:
+      - .:/app
+      - ./outputs:/app/outputs
+    ports:
+      - "9999:9999"
+
+  task1:
+    build: .
+    command: python task1.py
+    environment:
+      STREAM_HOST: generator
+      STREAM_PORT: 9999
+    volumes:
+      - .:/app
+      - ./outputs:/app/outputs
+    depends_on:
+      - generator
+    restart: on-failure
+
+  task2:
+    build: .
+    command: python task2.py
+    environment:
+      STREAM_HOST: generator
+      STREAM_PORT: 9999
+    volumes:
+      - .:/app
+      - ./outputs:/app/outputs
+    depends_on:
+      - generator
+    restart: on-failure
+
+  task3:
+    build: .
+    command: python task3.py
+    environment:
+      STREAM_HOST: generator
+      STREAM_PORT: 9999
+    volumes:
+      - .:/app
+      - ./outputs:/app/outputs
+    depends_on:
+      - generator
+    restart: on-failure

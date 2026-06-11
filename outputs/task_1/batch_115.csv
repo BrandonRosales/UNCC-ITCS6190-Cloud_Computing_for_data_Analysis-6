@@ -1,0 +1,3 @@
+trip_id,driver_id,distance_km,fare_amount,timestamp
+ca8ebbb0-2b46-405b-a1fe-a3434dabc1ca,8,46.61,13.52,2026-06-11 05:06:00
+d0c0f3ed-a471-4409-8423-7cf5ac8984f2,26,27.21,23.26,2026-06-11 05:06:01
